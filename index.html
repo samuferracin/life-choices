@@ -1,11 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Hello World</title>
-    </head>
-    <body>
-        <h1>Hello World</h1>
-    </body>
-    </html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Find a little more possibility in 2027. Swipe through 150 things to do, make, and learn, and save your favorites.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23263e35'/%3E%3Cpath d='M12 27V13h6v8h10v6z' fill='%23d7eea6'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.mjs"></script>
+    <title>Life Choices — Your 2027, a little more you.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#explore">Skip to ideas</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Life Choices home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>life choices<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-note">A little curiosity goes a long way.</span>
+        <button class="wishlist-button" id="open-wishlist" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/></svg>
+          <span>My 2027</span><span class="count-badge" id="saved-count">0</span>
+        </button>
+      </header>
+
+      <main class="main-layout" id="explore">
+        <section class="intro" aria-labelledby="page-heading">
+          <div class="eyebrow"><span class="small-spark" aria-hidden="true">✳</span> A YEAR OF POSSIBILITY</div>
+          <h1 id="page-heading">Your 2027,<br> a little more <em>you.</em></h1>
+          <p class="intro-copy">New skills. Small adventures. Things you’ve always meant to try. Make a little room for them.</p>
+          <div class="intro-divider"></div>
+          <p class="how-to">One idea at a time.<br><strong>Keep what sparks something.</strong></p>
+          <div class="gesture-guide" aria-hidden="true">
+            <span><span class="mini-circle">←</span> Not for me</span>
+            <span><span class="mini-circle positive">→</span> Yes, let’s</span>
+          </div>
+          <div class="edition-note"><span class="edition-number">27</span><span>THE POSSIBILITY COLLECTION<br><b>150 ideas. Your kind of year.</b></span></div>
+        </section>
+
+        <section class="discovery" aria-label="Discover ideas">
+          <div class="deck-toolbar">
+            <div class="filter-wrap"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5 10h10M8 15h4"/></svg><label class="sr-only" for="category-filter">Filter ideas by category</label><select id="category-filter"><option value="all">All possibilities</option></select><span aria-hidden="true">⌄</span></div>
+            <span class="deck-position" id="deck-position">150 ideas to explore</span>
+          </div>
+          <div class="deck" id="deck" aria-busy="true">
+            <div class="card-underlay underlay-two" aria-hidden="true"></div>
+            <div class="card-underlay underlay-one" aria-hidden="true"></div>
+            <article class="idea-card" id="idea-card" aria-labelledby="idea-title" tabindex="0">
+              <div class="card-art" id="card-art" aria-hidden="true"></div>
+              <div class="card-content">
+                <div class="card-kicker"><span id="idea-category">YOUR NEXT POSSIBILITY</span><span id="idea-number">2027 EDITION</span></div>
+                <h2 id="idea-title">A little possibility is loading…</h2>
+                <p class="idea-description" id="idea-description">150 ways to make the year your own.</p>
+                <div class="idea-meta"><span id="idea-time"></span><span class="meta-dot" aria-hidden="true">·</span><span id="idea-cost"></span></div>
+                <div class="first-step"><span>START SMALL</span><p id="idea-step">Your next chapter starts here.</p></div>
+              </div>
+              <span class="swipe-stamp stamp-yes" id="stamp-yes" aria-hidden="true">YES, LET’S</span>
+              <span class="swipe-stamp stamp-no" id="stamp-no" aria-hidden="true">I’LL PASS</span>
+            </article>
+            <div class="deck-message" id="deck-message" hidden></div>
+          </div>
+          <div class="decision-controls" id="decision-controls">
+            <button class="decision-button pass-button" id="pass-button" type="button" disabled><span class="action-icon" aria-hidden="true">×</span><span>Not for me</span></button>
+            <button class="undo-button" id="undo-button" type="button" disabled aria-label="Undo last choice" title="Undo last choice (Ctrl or ⌘ + Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h9a6 6 0 1 1-5.7 8M4 10l5-5M4 10l5 5"/></svg></button>
+            <button class="decision-button save-button" id="save-button" type="button" disabled><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/></svg><span>Yes, let’s</span></button>
+          </div>
+          <div class="progress-wrap"><div class="progress-label"><span id="progress-label">Your year starts with a little curiosity</span><span id="progress-count">0 / 150</span></div><div class="progress-track" role="progressbar" aria-label="Ideas reviewed" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div></div>
+          <p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> on your keyboard, or follow your thumbs</p>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>A little less someday. A little more this year.</span><span><span class="privacy-dot" aria-hidden="true"></span><span id="storage-note">Your choices stay in this browser.</span></span></footer>
+    </div>
+    <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <dialog id="wishlist-dialog" class="wishlist-dialog" aria-labelledby="wishlist-title">
+      <div class="dialog-header"><div><span class="eyebrow">THE THINGS THAT SPARKED SOMETHING</span><h2 id="wishlist-title">My 2027<span>.</span></h2></div><button class="close-button" id="close-wishlist" type="button" aria-label="Close saved ideas">×</button></div>
+      <p class="dialog-description" id="wishlist-description">Your collection of possibilities. No pressure to do it all.</p>
+      <div id="wishlist-content" class="wishlist-content"></div>
+      <div class="dialog-footer"><button id="reset-button" class="text-button" type="button">Start over</button><button id="export-button" class="export-button" type="button">Export my list <span aria-hidden="true">↗</span></button></div>
+    </dialog>
+    <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><span class="eyebrow">A FRESH START</span><h2 id="reset-title">Explore it all again?</h2><p id="reset-description">This clears your saved ideas and past choices in this browser. Export your list first if you’d like to keep it.</p><div class="reset-actions"><button id="cancel-reset" type="button" class="secondary-button">Keep my choices</button><button id="confirm-reset" type="button" class="export-button">Start fresh</button></div></dialog>
+    <noscript><div class="noscript-notice">Please enable JavaScript to swipe and save ideas. You can also read all 150 ideas in <a href="ideas.md">ideas.md</a>.</div></noscript>
+  </body>
+</html>
